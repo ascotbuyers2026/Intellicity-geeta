@@ -3,429 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Ascot Homebuyers - Email</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      margin: 0;
-      padding: 20px;
-    }
-
-    .box {
-      max-width: 620px;
-      margin: auto;
-      background: white;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    h2 {
-      text-align: center;
-      margin-top: 0;
-    }
-
-    label {
-      font-weight: bold;
-      display: block;
-      margin-top: 14px;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      margin-top: 6px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    .section-title {
-      margin-top: 24px;
-      font-weight: bold;
-    }
-
-    .button-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 8px;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .gmail {
-      background: #d93025;
-    }
-
-    .outlook {
-      background: #0078d4;
-    }
-
-    .yahoo {
-      background: #6001d2;
-    }
-
-    .rediff {
-      background: #e31e24;
-    }
-
-    .proton {
-      background: #6d4aff;
-    }
-
-    .zoho {
-      background: #ea4335;
-    }
-
-    .default {
-      background: #222;
-    }
-
-    .copy {
-      background: #555;
-    }
-
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    .note {
-      text-align: center;
-      font-size: 13px;
-      color: #666;
-      margin-top: 16px;
-      line-height: 1.5;
-    }
-
-    .status {
-      text-align: center;
-      color: #16803c;
-      font-size: 13px;
-      margin-top: 12px;
-      min-height: 18px;
-    }
-
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; color: #222; }
+    .box { max-width: 620px; margin: auto; background: white; padding: 24px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+    h2 { text-align: center; margin-top: 0; }
+    label { font-weight: bold; display: block; margin-top: 14px; }
+    input { width: 100%; padding: 13px; margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+    .section-title { margin-top: 24px; margin-bottom: 10px; font-weight: bold; font-size: 17px; }
+    .button-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 12px; }
+    button { width: 100%; padding: 13px; border: 0; border-radius: 8px; color: white; font-size: 15px; font-weight: bold; cursor: pointer; line-height: 1.35; }
+    button:active { transform: scale(.98); }
+    button:disabled { background: #aaa; cursor: not-allowed; transform: none; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #2979bc; outline-offset: 3px; }
+    .mail { background: #0078d4; }
+    .copy { background: #555; }
+    .full { grid-column: 1 / -1; }
+    .note { font-size: 13px; color: #555; line-height: 1.55; margin: 8px 0 14px; }
+    .intro { text-align: center; }
+    .status { text-align: center; color: #16803c; font-size: 13px; margin-top: 12px; min-height: 18px; }
+    .status.error { color: #b42318; }
+    .email-fields { display: grid; gap: 5px; margin-top: 10px; font-size: 13px; overflow-wrap: anywhere; color: #555; }
     @media (max-width: 520px) {
-      body {
-        padding: 12px;
-      }
-
-      .box {
-        padding: 18px;
-      }
-
-      .button-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .full {
-        grid-column: auto;
-      }
+      body { padding: 12px; }
+      .box { padding: 18px; }
+      .button-grid { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
     }
   </style>
 </head>
-
 <body>
-
-<div class="box">
-
+<main class="box">
   <h2>Ascot Homebuyers</h2>
-
+  <p class="note intro">Name और Flat/Unit No. भरें और अपना email खोलें।</p>
   <label for="name">Name</label>
-  <input
-    id="name"
-    type="text"
-    placeholder="Enter your name"
-    autocomplete="name"
-  />
+  <input id="name" type="text" placeholder="Enter your name" autocomplete="name" required />
+  <label for="unit">Flat/Unit No.</label>
+  <input id="unit" type="text" placeholder="Enter your flat/unit number" required />
 
-  <label for="unit">Unit No.</label>
-  <input
-    id="unit"
-    type="text"
-    placeholder="Enter your unit number"
-  />
+  <h3 class="section-title">Open your email app</h3>
+  <button type="button" class="mail" id="openMailButton">Open Email App</button>
+  <p class="note">To, Cc, Subject और Email पहले से भरे हुए खुलेंगे। Email जाँचें और Send दबाएँ। तीनों दस्तावेज़ों का Google Drive link Email में शामिल है।</p>
 
-  <div class="section-title">
-    Choose your email app
+  <h3 class="section-title">If the email does not open correctly</h3>
+  <div class="email-fields">
+    <span><strong>To:</strong> cirpascot@gmail.com, ascotpeople@gmail.com</span>
+    <span><strong>Cc:</strong> ar.ascotcirp2025@gmail.com</span>
   </div>
-
   <div class="button-grid">
-
-    <button class="gmail" onclick="openMailApp()">
-      Gmail
-    </button>
-
-    <button class="outlook" onclick="openMailApp()">
-      Outlook / Hotmail
-    </button>
-
-    <button class="yahoo" onclick="openMailApp()">
-      Yahoo Mail
-    </button>
-
-    <button class="rediff" onclick="openMailApp()">
-      Rediffmail
-    </button>
-
-    <button class="proton" onclick="openMailApp()">
-      Proton Mail
-    </button>
-
-    <button class="zoho" onclick="openMailApp()">
-      Zoho Mail
-    </button>
-
-    <button class="default full" onclick="openMailApp()">
-      Other / Default Mail App
-    </button>
-
+    <button type="button" class="copy" id="copyTo">Copy To Emails</button>
+    <button type="button" class="copy" id="copyCc">Copy Cc Email</button>
+    <button type="button" class="copy" id="copySubject">Copy Subject</button>
+    <button type="button" class="copy" id="copyBody">Copy Email</button>
   </div>
-
-  <div class="section-title">
-    If the email does not open correctly
-  </div>
-
-  <div class="button-grid">
-
-    <button class="copy" onclick="copyEmails()">
-      Copy Email IDs
-    </button>
-
-    <button class="copy" onclick="copySubject()">
-      Copy Subject
-    </button>
-
-    <button class="copy full" onclick="copyBody()">
-      Copy Email
-    </button>
-
-  </div>
-
-  <div id="status" class="status"></div>
-
-  <div class="note">
-    Name और Unit No. भरें और अपना email option चुनें.
-    <br><br>
-    Email पहले से भरा हुआ खुलेगा — आपको केवल Send दबाना है.
-    <br><br>
-    अगर email सही तरीके से नहीं खुलता है, तो नीचे दिए गए Copy buttons का उपयोग करें.
-  </div>
-
-</div>
+  <div id="status" class="status" aria-live="polite" role="status"></div>
+</main>
 
 <script>
+"use strict";
 
-const recipients = [
-  "cirpascot@gmail.com",
-  "ascotpeople@gmail.com",
-  "ar.ascotcirp2025@gmail.com"
-];
-
-const subject =
-  "Serious Concerns Regarding Unauthorised Interference in the CIRP*";
-
+const recipients = ["cirpascot@gmail.com", "ascotpeople@gmail.com"];
+const cc = ["ar.ascotcirp2025@gmail.com"];
+const subject = "Request to conduct voting among FCIC members on the agenda for Replacement of the Existing Authorised Representative (AR) by appointment of Mr. Ashish Singh as new AR for FCIC replacing Mr Vivek Raheja";
+const googleDriveFolderLink = "https://drive.google.com/drive/folders/1IW9AhkZLm-QIV7XER0tw12i4AK40WlKF?usp=drive_link";
 
 function getUserDetails() {
-
-  const name =
-    document.getElementById("name").value.trim();
-
-  const unit =
-    document.getElementById("unit").value.trim();
-
+  const nameField = document.getElementById("name");
+  const unitField = document.getElementById("unit");
+  const name = nameField.value.trim();
+  const unit = unitField.value.trim();
   if (!name || !unit) {
-
-    alert("कृपया Name और Unit No. दोनों भरें");
-
+    alert("कृपया Name और Flat/Unit No. दोनों भरें");
+    (!name ? nameField : unitField).focus();
     return null;
   }
-
-  return {
-    name,
-    unit
-  };
+  return { name, unit };
 }
 
-
 function buildBody() {
-
   const details = getUserDetails();
-
-  if (!details) {
-    return null;
-  }
+  if (!details) return null;
 
   return `To,
-The Resolution Professional,
+The Resolution Professional (RP)
 Ascot Projects Private Limited
 
-Through: Authorised Representative of FCIC/Homebuyers
+Cc: Authorised Representative of FCIC
 
 Dear Sir,
 
-We, the Homebuyers/FCIC members, wish to place on record our strong objection to the involvement of IRR Insolvency in the conduct and management of the CIRP.
+I am a homebuyer and financial creditor in class of Ascot Projects Private Limited. I wish to express my serious concern regarding the unsatisfactory functioning and conduct of the present Authorised Representative (AR), Mr. Vivek Raheja.
 
-It has been brought to our notice that persons associated with IRR Insolvency, including Mr. Rahul Jindal and its advocate Mr. Karan Gandhi, are conducting meetings and actively influencing discussions among Homebuyers/FCIC and CoC members, despite the apparent absence of any statutory authority or locus to administer or conduct the CIRP.
+The responsibility of an AR is not merely to attend CoC/FCIC meetings but to ensure fair, impartial and transparent representation of the collective interests of all homebuyers. The AR is expected to communicate buyers' concerns, opinions and decisions effectively and act in their best interests and represent collective interests of FCIC in CoC meetings.
 
-Such conduct, if undertaken without lawful authority, may cause confusion among Homebuyers, interfere with the independent functioning of the CoC and CIRP stakeholders, and potentially prejudice the orderly conduct of the insolvency process. Any attempt to influence or facilitate illegal activities including replacement of the duly appointed AR or RP is a matter requiring serious scrutiny. This conduct of persons involved with IRR shall be considered as contempt of the stay order of Hon’ble NCLAT.
+However, the manner in which the present AR has been functioning has raised serious concerns among several homebuyers, resulting in a loss of confidence.
 
-We therefore request you to:
+In order to restore transparency, accountability and confidence among homebuyers, I request you to:
 
-1) Ensure that IRR Insolvency or any unauthorised person does not interfere in or conduct meetings relating to the CIRP, FCIC or CoC.
+1. Initiate the necessary process for replacement of the present AR, Mr. Vivek Raheja, in accordance with the applicable provisions of the IBC and CIRP Regulations.
 
-2) Take appropriate action in accordance with law regarding any unauthorised conduct or interference, and place the matter before the competent authorities, including NCLT/NCLAT/IBBI, wherever warranted.
+2. Consider Mr. Ashish Singh as the proposed replacement for the position of Authorised Representative.
 
-3) Do not include or pursue any agenda for replacement of RP Mr. Rajiv Bajaj, as we support his continuation as RP and discharge of his statutory duties in accordance with the IBC.
+3. Take the professional profile and credentials of Mr. Ashish Singh on record and examine his eligibility for the role.
 
-We request that the above concerns be formally taken on record and that the actions proposed/taken by you be communicated to the FCIC/Homebuyers at the earliest.
+4. Inform the homebuyers about the prescribed procedure for replacement of the existing AR, including the consent and voting process, wherever applicable.
+
+The professional profile, IBBI Certificate of Registration and valid Authorisation for Assignment (AFA) of Mr. Ashish Singh are available at the following link:
+
+${googleDriveFolderLink}
+
+My intention is not to oppose any individual personally, but to ensure that homebuyers are represented by an independent, impartial and accountable representative who genuinely works in their collective interest.
+
+The collective interests of homebuyers must remain paramount.
 
 Regards,
 
 Name: ${details.name}
-Unit No.: ${details.unit}`;
+Flat/Unit No.: ${details.unit}`;
 }
-
 
 function buildMailtoUrl() {
-
   const body = buildBody();
-
-  if (!body) {
-    return null;
-  }
-
-  return (
-    "mailto:" +
-    recipients.join(",") +
-    "?subject=" +
-    encodeURIComponent(subject) +
-    "&body=" +
-    encodeURIComponent(body)
-  );
+  if (body === null) return null;
+  return "mailto:" + recipients.join(",") +
+    "?cc=" + encodeURIComponent(cc.join(",")) +
+    "&subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
 }
-
 
 function openMailApp() {
-
-  const mailtoUrl = buildMailtoUrl();
-
-  if (!mailtoUrl) {
-    return;
-  }
-
-  window.location.href = mailtoUrl;
+  const url = buildMailtoUrl();
+  if (url) window.location.href = url;
 }
 
-
-async function copyEmails() {
-
-  const emails = recipients.join(", ");
-
-  await copyText(
-    emails,
-    "Email IDs copied ✓"
-  );
+let statusTimer;
+function showStatus(message, isError = false) {
+  const status = document.getElementById("status");
+  clearTimeout(statusTimer);
+  status.textContent = message;
+  status.classList.toggle("error", isError);
+  statusTimer = setTimeout(() => { status.textContent = ""; }, 8000);
 }
-
-
-async function copySubject() {
-
-  await copyText(
-    subject,
-    "Subject copied ✓"
-  );
-}
-
-
-async function copyBody() {
-
-  const body = buildBody();
-
-  if (!body) {
-    return;
-  }
-
-  await copyText(
-    body,
-    "Email copied ✓"
-  );
-}
-
-
-async function copyText(text, successMessage) {
-
-  try {
-
-    await navigator.clipboard.writeText(text);
-
-    showStatus(successMessage);
-
-  } catch (error) {
-
-    fallbackCopy(text);
-
-    showStatus(successMessage);
-  }
-}
-
 
 function fallbackCopy(text) {
-
-  const textarea =
-    document.createElement("textarea");
-
+  const textarea = document.createElement("textarea");
+  const previous = document.activeElement;
   textarea.value = text;
-
   textarea.setAttribute("readonly", "");
-
   textarea.style.position = "fixed";
   textarea.style.left = "-9999px";
-
   document.body.appendChild(textarea);
-
   textarea.select();
-
-  document.execCommand("copy");
-
-  document.body.removeChild(textarea);
+  textarea.setSelectionRange(0, text.length);
+  let copied = false;
+  try { copied = document.execCommand("copy"); }
+  finally {
+    textarea.remove();
+    if (previous && typeof previous.focus === "function") previous.focus();
+  }
+  return copied;
 }
 
-
-function showStatus(message) {
-
-  const status =
-    document.getElementById("status");
-
-  status.textContent = message;
-
-  setTimeout(function () {
-    status.textContent = "";
-  }, 2500);
+async function copyText(text, successMessage) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showStatus(successMessage);
+      return;
+    }
+  } catch (error) {
+    // Fall back to selection-based copying.
+  }
+  try {
+    if (fallbackCopy(text)) {
+      showStatus(successMessage);
+      return;
+    }
+  } catch (error) {}
+  showStatus("Copy failed. Please select and copy the text manually.", true);
+  window.prompt("Copy this text:", text);
 }
+
+document.getElementById("openMailButton").addEventListener("click", openMailApp);
+document.getElementById("copyTo").addEventListener("click", () => copyText(recipients.join(", "), "To email IDs copied ✓"));
+document.getElementById("copyCc").addEventListener("click", () => copyText(cc.join(", "), "Cc email ID copied ✓"));
+document.getElementById("copySubject").addEventListener("click", () => copyText(subject, "Subject copied ✓"));
+document.getElementById("copyBody").addEventListener("click", () => {
+  const body = buildBody();
+  if (body !== null) copyText(body, "Email body copied ✓");
+});
 
 </script>
-
 </body>
 </html>
